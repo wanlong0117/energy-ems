@@ -40,7 +40,7 @@ VSVersionInfo(
          StringStruct('FileDescription', 'Energy EMS 轻量能耗管理系统'),
          StringStruct('FileVersion', '{version}'),
          StringStruct('InternalName', 'energy_ems'),
-         StringStruct('LegalCopyright', 'MIT License'),
+         StringStruct('LegalCopyright', 'Copyright (c) 2026 wanlong0117'),
          StringStruct('OriginalFilename', 'energy_ems.exe'),
          StringStruct('ProductName', 'energy-ems'),
          StringStruct('ProductVersion', '{version}')])

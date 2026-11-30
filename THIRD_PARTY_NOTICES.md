@@ -1,9 +1,9 @@
 # 第三方依赖与许可 / Third-Party Notices
 
-本项目自身以 [MIT 许可证](LICENSE) 分发。运行与构建依赖以下开源组件，各组件版权归其作者所有，遵循各自许可证。
+本项目自身以 [Apache License 2.0](LICENSE) 分发。运行与构建依赖以下开源组件，各组件版权归其作者所有，遵循各自许可证。
 
 > Windows 二进制包（`energy-ems-*.zip`）会把这文件与 `LICENSE` 一起放在 `licenses/` 目录内，
-> 与协议要求一致：**任何再分发都必须保留本文件与 MIT 许可文本**。
+> 与协议要求一致：**任何再分发都必须保留本文件、`LICENSE` 与 `NOTICE`**。
 
 ## 直接依赖
 
@@ -48,7 +48,7 @@ PyInstaller 产物内置以下运行时组件，同样需要在使用者文档�
 - 本项目**未复制** MyEMS、OpenEMS、Emoncms 等 AGPL 项目的源代码；功能设计为独立实现。
 - PDF 导出使用 ReportLab 内置 `STSong-Light` CID 字体，未内嵌任何商业字体文件。
 - PyInstaller 的 bootloader exception 明确允许将打包产物以任意许可证分发；
-  本项目产物按 MIT 分发。
-- MIT / BSD-3 均要求「保留版权声明与免责声明」，因此二进制包内的 `licenses/` 目录不可删除。
+  本项目产物按 Apache-2.0 分发。
+- Apache-2.0 / MIT / BSD-3 均要求「保留版权声明与许可声明」，因此二进制包内的 `licenses/` 目录不可删除。
 
 如发现遗漏或错误，请提交 issue 或邮件联系维护者。

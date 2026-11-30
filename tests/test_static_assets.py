@@ -94,9 +94,11 @@ def test_github_actions_produces_win11_artifact(isolated_db):
 
 
 def test_release_package_carries_licenses_and_checksum(isolated_db):
-    """发布合规：zip 内必须有 MIT 与第三方声明，且产出 SHA256 校验文件。"""
+    """发布合规：zip 内必须有 Apache-2.0 许可、NOTICE 与第三方声明，且产出 SHA256 校验文件。"""
     yml = (SRC_ROOT / ".github" / "workflows" / "build-windows.yml").read_text(encoding="utf-8")
     assert "licenses" in yml and "LICENSE" in yml
+    # Apache-2.0 §4(d)：再分发时必须随附 NOTICE，缺了就是静默违规
+    assert "^licenses/NOTICE$" in yml, "Apache-2.0 第 4 节 d 项要求随附 NOTICE，校验清单必须包含它"
     assert "THIRD_PARTY_NOTICES.md" in yml
     assert "Get-FileHash" in yml and ".sha256" in yml
     assert "release_notes.py" in yml, "Release 正文必须按 tag 生成，不再用通用说明"
@@ -165,7 +167,7 @@ def test_package_verifier_handles_pyinstaller_onedir_layout(isolated_db):
 
     实测 v0.1.3 的 zip：`energy_ems.exe` 在根，而 `schema.sql`、`dashboard/index.html`
     在 `_internal/` 下。此前校验写死根路径，第一次跑就必然失败。
-    同时确认依赖自带的 `*.dist-info/licenses/LICENSE` 不能冒充我们的 MIT 许可。
+    同时确认依赖自带的 `*.dist-info/licenses/LICENSE` 不能冒充我们的项目许可。
     """
     import re as _re
 
@@ -186,6 +188,7 @@ def test_package_verifier_handles_pyinstaller_onedir_layout(isolated_db):
         "_internal/schema.sql",
         "_internal/dashboard/index.html",
         "licenses/LICENSE",
+        "licenses/NOTICE",
         "licenses/THIRD_PARTY_NOTICES.md",
         "build_win11.bat",
     ]
@@ -197,6 +200,7 @@ def test_package_verifier_handles_pyinstaller_onedir_layout(isolated_db):
         "schema.sql",
         "dashboard/index.html",
         "licenses/LICENSE",
+        "licenses/NOTICE",
         "licenses/THIRD_PARTY_NOTICES.md",
     ]
     assert missing(onedir_old) == [], f"平铺布局应全部通过：{missing(onedir_old)}"
@@ -210,7 +214,7 @@ def test_package_verifier_handles_pyinstaller_onedir_layout(isolated_db):
     ]
     lacking = missing(fake)
     assert any(pattern.startswith("^licenses/LICENSE") for pattern in lacking), \
-        "缺少顶层 MIT 许可必须被拦下，不能靠 dist-info 里的 LICENSE 蒙过去"
+        "缺少顶层许可必须被拦下，不能靠 dist-info 里的 LICENSE 蒙过去"
     assert any("THIRD_PARTY" in pattern for pattern in lacking), "第三方声明缺失也要被拦下"
 
 

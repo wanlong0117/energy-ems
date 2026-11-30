@@ -284,10 +284,14 @@ A：使用 ReportLab 内置 `STSong-Light` CID 字体，无需外部字体；生
 
 ## 许可证
 
-[MIT](LICENSE) © 2026 wanlong0117
+[Apache License 2.0](LICENSE) © 2026 wanlong0117
 
-可自由使用、修改、商用与闭源分发，只需在副本中保留版权声明与许可声明。
+可自由使用、修改、商用与闭源分发。再分发时须随附 `LICENSE` 与 `NOTICE`，并在被修改的文件中标注改动；
+许可证含明示专利授权（贡献者不会就专利起诉使用者），但不授予商标使用权。
 第三方依赖许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+> **版本边界**：v0.1.0 ～ v0.1.10（含已发布的 Release 资产）以 MIT 授权发布，该授权对已获得副本者永久有效，
+> 无法撤销；**自本次变更之后的版本起改用 Apache-2.0**。历史 tag 保持原样不改。
 
 ## 免责声明
 

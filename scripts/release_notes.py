@@ -24,7 +24,7 @@ for _stream in (sys.stdout, sys.stderr):
 
 ROOT = Path(__file__).resolve().parent.parent
 
-HEADER = """能耗管理系统 energy-ems {tag} · Win11 x64 onedir 完整包（MIT 许可）
+HEADER = """能耗管理系统 energy-ems {tag} · Win11 x64 onedir 完整包（Apache-2.0 许可）
 
 解压后双击 energy_ems.exe 启动，浏览器打开 http://127.0.0.1:8000/ 。
 默认密码 ems2026（首次登录强制修改），也可用 EMS_PASSWORD 指定初始密码。
@@ -42,7 +42,7 @@ INSTALL = """
 
 ## 包内许可
 
-`licenses/LICENSE`（MIT）与 `licenses/THIRD_PARTY_NOTICES.md`（第三方组件声明）
+`licenses/LICENSE`（Apache-2.0）、`licenses/NOTICE` 与 `licenses/THIRD_PARTY_NOTICES.md`（第三方组件声明）
 随二进制一同分发；再分发时请保留。
 """
 

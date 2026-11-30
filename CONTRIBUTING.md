@@ -53,7 +53,7 @@ python -m venv .venv
 - [ ] 新增/修改行为有测试覆盖
 - [ ] 未提交敏感文件（`config.json`、`energy.db`、密钥）
 - [ ] 文档已同步（README / CHANGELOG，必要时 SECURITY）
-- [ ] 没有复制 AGPL 项目的代码（本项目为 MIT，需保持许可干净）
+- [ ] 没有复制 AGPL 项目的代码（本项目为 Apache-2.0，需保持许可干净）
 
 ## 报告问题
 

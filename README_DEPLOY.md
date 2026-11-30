@@ -10,7 +10,7 @@ energy_ems/
 ├── dashboard/            # 已内嵌单文件看板（无需单独放置）
 ├── build_win11.bat       # 备用启动脚本（主启动双击 energy_ems.exe）
 ├── README_DEPLOY.md      # 本说明
-├── licenses/             # LICENSE（MIT）与 THIRD_PARTY_NOTICES.md，随包分发不可删除
+├── licenses/             # LICENSE（Apache-2.0）、NOTICE 与 THIRD_PARTY_NOTICES.md，随包分发不可删除
 ├── scripts/              # backup.py / recompute.py / clear_demo.py
 │   └── windows/          # 服务化安装脚本（WinSW / 计划任务），见第 9 节
 ├── config.json           # 首次运行自动生成（可写，exe 同级）
